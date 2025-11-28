@@ -1,0 +1,56 @@
+<!-- Step 1: Create two feature branches -->
+<git>
+  <branch name="feature-course">
+    <!-- Implement Course Registration -->
+    <feature>
+      <form id="course-registration">
+        <h2>Course Registration</h2>
+        <input type="text" placeholder="Course Name">
+        <input type="text" placeholder="Student Name">
+        <button>Register</button>
+      </form>
+    </feature>
+  </branch>
+
+  <branch name="feature-event">
+    <!-- Implement Event Calendar -->
+    <feature>
+      <section id="event-calendar">
+        <h2>Event Calendar</h2>
+        <ul>
+          <li>Workshop - Jan 15</li>
+          <li>Seminar - Jan 20</li>
+        </ul>
+      </section>
+    </feature>
+  </branch>
+
+  <!-- Step 2: Merge branches into main -->
+  <merge to="main">
+    <from branch="feature-course" />
+    <from branch="feature-event" />
+  </merge>
+
+  <!-- Step 3: Resolve merge conflict -->
+  <conflict file="index.html">
+    <resolved>
+      <div id="course-registration">
+        <h2>Course Registration</h2>
+        <input type="text" placeholder="Course Name">
+        <input type="text" placeholder="Student Name">
+        <button>Register</button>
+      </div>
+
+      <div id="event-calendar">
+        <h2>Event Calendar</h2>
+        <ul>
+          <li>Workshop - Jan 15</li>
+          <li>Seminar - Jan 20</li>
+        </ul>
+      </div>
+    </resolved>
+  </conflict>
+
+  <!-- Step 4: Final Commit -->
+  <commit message="Merged course registration and event calendar features with conflicts resolved." />
+</git>
